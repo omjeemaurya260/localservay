@@ -1,6 +1,6 @@
 /**
  * validate.js
- * express-validator result middleware wrapper for NazarLocal.
+ * express-validator result middleware wrapper for LocalVision.
  * Sends a 400 response with a structured error array if validation fails.
  */
 
