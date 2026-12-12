@@ -1,6 +1,6 @@
 /**
  * authController.js
- * Authentication controller for NazarLocal.
+ * Authentication controller for LocalVision.
  * Handles user registration, login, and profile retrieval.
  */
 
