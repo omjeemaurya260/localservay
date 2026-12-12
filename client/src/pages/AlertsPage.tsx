@@ -36,7 +36,7 @@ export default function AlertsPage() {
       {/* Safety Notice */}
       <div className="rounded-2xl border border-amber-200 bg-amber-50/80 p-4 text-xs font-semibold text-amber-900 leading-relaxed">
         <ShieldAlert size={16} className="mr-2 inline text-amber-700" />
-        NazarLocal helps people understand local situations. It does not replace emergency services, official
+        LocalVision helps people understand local situations. It does not replace emergency services, official
         authorities, navigation systems, or professional advice.
       </div>
 
