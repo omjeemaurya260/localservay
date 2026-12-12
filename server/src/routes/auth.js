@@ -1,6 +1,6 @@
 /**
  * routes/auth.js
- * Authentication routes for NazarLocal.
+ * Authentication routes for LocalVision.
  *
  * POST   /register  → register a new user
  * POST   /login     → login and get JWT
