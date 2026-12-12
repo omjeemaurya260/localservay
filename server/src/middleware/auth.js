@@ -1,6 +1,6 @@
 /**
  * auth.js
- * JWT authentication & role-based authorization middleware for NazarLocal.
+ * JWT authentication & role-based authorization middleware for LocalVision.
  */
 
 'use strict';
