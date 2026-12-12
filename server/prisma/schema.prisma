@@ -1,0 +1,256 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+  MODERATOR
+}
+
+enum Severity {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum ReportStatus {
+  ACTIVE
+  RESOLVED
+  EXPIRED
+  REMOVED
+}
+
+enum VerificationStatus {
+  UNVERIFIED
+  DEVELOPING
+  CONFIRMED
+  DISPUTED
+  OFFICIAL
+}
+
+enum SourceType {
+  COMMUNITY
+  OFFICIAL
+  SYSTEM
+  AI_SUMMARY
+  EVENT_ORGANIZER
+}
+
+enum ModerationStatus {
+  PENDING
+  APPROVED
+  FLAGGED
+  REMOVED
+  DUPLICATE
+  RESOLVED
+}
+
+enum LifecycleStage {
+  NEW
+  DEVELOPING
+  COMMUNITY_CONFIRMED
+  RESOLVED
+  EXPIRED
+}
+
+enum Category {
+  EMERGENCY
+  ACCIDENT
+  FIRE
+  FLOOD
+  ROAD_BLOCK
+  TRAFFIC
+  MEDICAL
+  SAFETY
+  FESTIVAL
+  EVENT
+  CROWD
+  WEATHER
+  INFRASTRUCTURE
+  MISSING_PERSON
+  POWER_OUTAGE
+  WATER_SUPPLY
+  CONSTRUCTION
+  NATURAL_DISASTER
+  SUSPICIOUS
+  POLITICAL_GATHERING
+  RELIGIOUS_GATHERING
+  PARKING
+  OTHER
+}
+
+enum ConfirmationType {
+  CONFIRM
+  DISPUTE
+  RESOLVE
+}
+
+enum MediaType {
+  PHOTO
+  VIDEO
+}
+
+model User {
+  id               String    @id @default(uuid())
+  name             String
+  email            String    @unique
+  passwordHash     String
+  role             Role      @default(USER)
+  reliabilityScore Float     @default(50.0)
+  reportCount      Int       @default(0)
+  confirmedReports Int       @default(0)
+  disputedReports  Int       @default(0)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  reports       Report[]
+  confirmations Confirmation[]
+  notifications Notification[]
+
+  @@map("users")
+}
+
+model Report {
+  id                 String             @id @default(uuid())
+  userId             String
+  category           Category
+  title              String
+  description        String
+  latitude           Float
+  longitude          Float
+  severity           Severity           @default(MEDIUM)
+  status             ReportStatus       @default(ACTIVE)
+  sourceType         SourceType         @default(COMMUNITY)
+  lifecycleStage     LifecycleStage     @default(NEW)
+  moderationStatus   ModerationStatus   @default(APPROVED)
+  locationType       String             @default("EXACT")
+  confidenceScore    Float              @default(20.0)
+  verificationStatus VerificationStatus @default(UNVERIFIED)
+  isDemo             Boolean            @default(false)
+  crowdLevel         String?
+  roadCondition      String?
+  trafficLevel       String?
+  estimatedDuration  String?
+  expectedResolution DateTime?
+  resolutionCount    Int                @default(0)
+  resolutionReason   String?
+  flagReason         String?
+  evidenceCount      Int                @default(0)
+  history            Json?
+  expiresAt          DateTime
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  user          User           @relation(fields: [userId], references: [id])
+  confirmations Confirmation[]
+  media         Media[]
+  notifications Notification[]
+
+  @@map("reports")
+}
+
+model Confirmation {
+  id        String           @id @default(uuid())
+  reportId  String
+  userId    String
+  type      ConfirmationType
+  reason    String?
+  createdAt DateTime         @default(now())
+
+  report Report @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id])
+
+  @@unique([reportId, userId])
+  @@map("confirmations")
+}
+
+model Event {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  category    String
+  latitude    Float
+  longitude   Float
+  startTime   DateTime
+  endTime     DateTime?
+  crowdLevel  String?
+  parking     String?
+  roadImpact  String?
+  isOfficial  Boolean  @default(false)
+  isDemo      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("events")
+}
+
+model Media {
+  id        String    @id @default(uuid())
+  reportId  String
+  url       String
+  type      MediaType
+  caption   String?
+  createdAt DateTime  @default(now())
+
+  report Report @relation(fields: [reportId], references: [id], onDelete: Cascade)
+
+  @@map("media")
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  reportId  String?
+  title     String
+  body      String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user   User    @relation(fields: [userId], references: [id])
+  report Report? @relation(fields: [reportId], references: [id], onDelete: SetNull)
+
+  @@map("notifications")
+}
+
+model OfficialSource {
+  id                 String             @id @default(uuid())
+  name               String
+  organization       String
+  type               String
+  verificationStatus VerificationStatus @default(OFFICIAL)
+  isVerified         Boolean            @default(true)
+  contactInfo        String?
+  createdAt          DateTime           @default(now())
+
+  alerts OfficialAlert[]
+
+  @@map("official_sources")
+}
+
+model OfficialAlert {
+  id          String         @id @default(uuid())
+  sourceId    String
+  title       String
+  description String
+  severity    Severity       @default(HIGH)
+  category    Category       @default(SAFETY)
+  latitude    Float
+  longitude   Float
+  radiusKm    Float          @default(5.0)
+  isVerified  Boolean        @default(true)
+  issuedAt    DateTime       @default(now())
+  expiresAt   DateTime
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  source      OfficialSource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+
+  @@map("official_alerts")
+}
