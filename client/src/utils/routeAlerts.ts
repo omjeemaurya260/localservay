@@ -108,7 +108,7 @@ export function analyzeRouteCorridor(
       trafficCount,
       roadBlockCount,
       floodCount,
-      disclaimer: 'NazarLocal does not claim guaranteed safety or exact travel conditions.',
+      disclaimer: 'LocalVision does not claim guaranteed safety or exact travel conditions.',
     },
   };
 }
