@@ -1,6 +1,6 @@
 /**
  * expirationTime.js
- * Report expiration time calculator for NazarLocal.
+ * Report expiration time calculator for LocalVision.
  * Returns a future Date based on the report category.
  */
 
