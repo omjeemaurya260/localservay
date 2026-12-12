@@ -130,7 +130,7 @@ const Navbar: React.FC<{ navigate: ReturnType<typeof useNavigate> }> = ({ naviga
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
         <button onClick={() => navigate('/')} className="flex items-center gap-2 text-white font-bold text-xl hover:opacity-80 transition-opacity">
           <span className="text-2xl">👁️</span>
-          <span>NazarLocal</span>
+          <span>LocalVision</span>
         </button>
 
         <div className="hidden md:flex items-center gap-6 text-sm text-slate-300">
@@ -427,7 +427,7 @@ const LandingPage: React.FC = () => {
           <RevealSection className="text-center mb-16">
             <h2 className="text-3xl sm:text-4xl font-bold mb-4">Every Situation, Covered</h2>
             <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-              From daily traffic updates to emergency alerts — NazarLocal covers all incident types.
+              From daily traffic updates to emergency alerts — LocalVision covers all incident types.
             </p>
           </RevealSection>
 
@@ -511,13 +511,13 @@ const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* ── Traditional News vs NazarLocal ── */}
+      {/* ── Traditional News vs LocalVision ── */}
       <section className="py-24 bg-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <RevealSection className="text-center mb-16">
             <h2 className="text-3xl sm:text-4xl font-bold mb-4">From News to Street-Level</h2>
             <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-              Traditional news tells you what happened. NazarLocal tells you what's happening — right outside your door.
+              Traditional news tells you what happened. LocalVision tells you what's happening — right outside your door.
             </p>
           </RevealSection>
 
@@ -550,7 +550,7 @@ const LandingPage: React.FC = () => {
               </div>
             </RevealSection>
 
-            {/* NazarLocal */}
+            {/* LocalVision */}
             <RevealSection delay={0.2}>
               <div className="bg-gradient-to-br from-blue-950 to-indigo-950 border border-blue-700/50 rounded-2xl p-6 shadow-lg shadow-blue-900/20">
                 <div className="flex items-center gap-3 mb-6">
@@ -558,7 +558,7 @@ const LandingPage: React.FC = () => {
                     <span className="text-lg">👁️</span>
                   </div>
                   <div>
-                    <h3 className="font-bold text-white">NazarLocal</h3>
+                    <h3 className="font-bold text-white">LocalVision</h3>
                     <p className="text-blue-400 text-xs">What we give you</p>
                   </div>
                 </div>
@@ -624,7 +624,7 @@ const LandingPage: React.FC = () => {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
             <div>
               <div className="flex items-center gap-2 text-white font-bold text-xl mb-4">
-                <span className="text-2xl">👁️</span> NazarLocal
+                <span className="text-2xl">👁️</span> LocalVision
               </div>
               <p className="text-slate-500 text-sm leading-relaxed">
                 Hyperlocal community intelligence for safer, better-informed neighbourhoods across India.
@@ -683,7 +683,7 @@ const LandingPage: React.FC = () => {
           </div>
 
           <div className="border-t border-slate-800 pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <p className="text-slate-600 text-sm">© 2026 NazarLocal. All rights reserved.</p>
+            <p className="text-slate-600 text-sm">© 2026 LocalVision. All rights reserved.</p>
             <p className="text-slate-600 text-xs max-w-md bg-slate-900 border border-slate-800 rounded-lg px-4 py-2">
               ⚠️ <strong>Disclaimer:</strong> This platform provides community-sourced information and does not replace official emergency services. Always call 112 in life-threatening situations.
             </p>
