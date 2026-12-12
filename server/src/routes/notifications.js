@@ -1,0 +1,11 @@
+'use strict';
+const express = require('express');
+const router = express.Router();
+const prisma = require('../utils/prismaClient');
+const demoStore = require('../utils/demoStore');
+const { authenticate } = require('../middleware/auth');
+router.use(authenticate);
+router.get('/', async (req, res) => { if (demoStore.demoEnabled) return res.json({ success: true, notifications: demoStore.notifications.filter((item) => item.userId === req.user.id), data: demoStore.notifications.filter((item) => item.userId === req.user.id), unreadCount: 0 }); const data = await prisma.notification.findMany({ where: { userId: req.user.id }, orderBy: { createdAt: 'desc' }, take: 20 }); return res.json({ success: true, notifications: data, data, unreadCount: data.filter((item) => !item.read).length }); });
+router.patch('/read-all', async (req, res) => { if (demoStore.demoEnabled) return res.json({ success: true, updated: 0 }); const result = await prisma.notification.updateMany({ where: { userId: req.user.id, read: false }, data: { read: true } }); return res.json({ success: true, updated: result.count }); });
+router.patch('/:id/read', async (req, res) => { if (demoStore.demoEnabled) return res.json({ success: true }); const item = await prisma.notification.updateMany({ where: { id: req.params.id, userId: req.user.id }, data: { read: true } }); return item.count ? res.json({ success: true }) : res.status(404).json({ success: false, message: 'Notification not found' }); });
+module.exports = router;
