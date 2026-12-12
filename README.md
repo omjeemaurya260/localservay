@@ -76,6 +76,8 @@ The root `render.yaml` configures one Node web service that serves the built fro
 
 Free Render services sleep after 15 minutes without traffic, and free PostgreSQL databases expire after 30 days. This is suitable for trying the app, not for durable production data; back up or upgrade the database before its expiration.
 
+The GitHub Pages site is a static demo: reports are local to the browser session, while login, account registration, and server-backed real-time updates require the backend.
+
 ---
 
 ## Platform Pillars & Architecture
