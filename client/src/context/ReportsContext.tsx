@@ -77,6 +77,7 @@ type ReportsContextValue = {
 const ReportsContext = createContext<ReportsContextValue | null>(null);
 
 const VOTES_STORAGE_KEY = 'nazarlocal_user_votes_v2';
+const isStaticDemo = import.meta.env.VITE_DEMO_MODE === 'true';
 
 function loadStoredVotes(): Record<string, ConfirmationType> {
   try {
@@ -107,10 +108,12 @@ export function ReportsProvider({ children }: { children: React.ReactNode }) {
   const [filters, setFilters] = useState<ReportFilters>({ category: 'ALL', severity: 'ALL' });
   const [userVotes, setUserVotes] = useState<Record<string, ConfirmationType>>(loadStoredVotes);
   const [scenarioStep, setScenarioStepIndex] = useState<number>(-1);
-  const [isRealtimeConnected, setIsRealtimeConnected] = useState(true);
+  const [isRealtimeConnected, setIsRealtimeConnected] = useState(!isStaticDemo);
 
   // Sync reports with API (or fallback smoothly to local state)
   const refresh = useCallback(async () => {
+    if (isStaticDemo) return;
+
     setIsLoading(true);
     try {
       const response = await reportsApi.getReports(filters);
@@ -130,6 +133,11 @@ export function ReportsProvider({ children }: { children: React.ReactNode }) {
 
   // Realtime updates
   useEffect(() => {
+    if (isStaticDemo) {
+      setIsRealtimeConnected(false);
+      return;
+    }
+
     const socket = socketService.connect(undefined, position?.lat, position?.lng);
     const onConnect = () => setIsRealtimeConnected(true);
     const onDisconnect = () => setIsRealtimeConnected(false);
@@ -366,14 +374,16 @@ export function ReportsProvider({ children }: { children: React.ReactNode }) {
 
     toast.success(newVoteType === 'confirm' ? 'Sighting confirmed' : 'Signal disputed');
 
-    try {
-      if (newVoteType === 'confirm') {
-        await reportsApi.confirmReport(id);
-      } else {
-        await reportsApi.disputeReport(id);
+    if (!isStaticDemo) {
+      try {
+        if (newVoteType === 'confirm') {
+          await reportsApi.confirmReport(id);
+        } else {
+          await reportsApi.disputeReport(id);
+        }
+      } catch {
+        // Local demo fallback handled
       }
-    } catch {
-      // Local demo fallback handled
     }
   };
 
@@ -430,10 +440,12 @@ export function ReportsProvider({ children }: { children: React.ReactNode }) {
       toast.success(`Resolution logged (${currentResolutionCount}/3 reports needed to mark resolved)`);
     }
 
-    try {
-      await reportsApi.resolveReport(id);
-    } catch {
-      // Local demo fallback handled
+    if (!isStaticDemo) {
+      try {
+        await reportsApi.resolveReport(id);
+      } catch {
+        // Local demo fallback handled
+      }
     }
   };
 
