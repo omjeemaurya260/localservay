@@ -1,4 +1,4 @@
-// TypeScript types for NazarLocal
+// TypeScript types for LocalVision
 
 export type Role = 'USER' | 'ADMIN' | 'MODERATOR';
 export type Severity = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
