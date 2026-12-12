@@ -1,6 +1,6 @@
 /**
  * errorHandler.js
- * Global Express error-handling middleware for NazarLocal.
+ * Global Express error-handling middleware for LocalVision.
  * Formats all errors as JSON with message, status code, and (in dev) stack trace.
  */
 
