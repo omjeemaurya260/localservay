@@ -94,7 +94,7 @@ const LoginPage: React.FC = () => {
           <div className="text-center mb-8">
             <button onClick={() => navigate('/')} className="inline-flex flex-col items-center gap-2 group">
               <span className="text-5xl group-hover:scale-110 transition-transform duration-200">👁️</span>
-              <span className="text-white font-bold text-xl">NazarLocal</span>
+              <span className="text-white font-bold text-xl">LocalVision</span>
             </button>
             <p className="text-slate-400 text-sm mt-2">Sign in to your account</p>
           </div>
