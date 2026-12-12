@@ -93,7 +93,7 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 3001;
 server.listen(PORT, () => {
-  console.log(`🚀 NazarLocal server running on port ${PORT}`);
+  console.log(`🚀 LocalVision server running on port ${PORT}`);
   console.log(`📡 WebSocket server ready`);
   console.log(`🗺️  Demo mode: ${process.env.DEMO_MODE === 'true' ? 'ON' : 'OFF'}`);
 });
