@@ -1,0 +1,19 @@
+{
+  "name": "nazarlocal",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "npm run dev:client",
+    "dev:client": "npm run dev --workspace nazarlocal-client",
+    "dev:server": "npm run dev --workspace nazarlocal-server",
+    "build": "npm run build --workspace nazarlocal-client",
+    "install:all": "npm install --workspaces",
+    "db:generate": "npm run db:generate --workspace nazarlocal-server",
+    "db:validate": "npm run db:validate --workspace nazarlocal-server",
+    "db:migrate": "npm run db:migrate --workspace nazarlocal-server",
+    "db:seed": "npm run db:seed --workspace nazarlocal-server"
+  }
+}
