@@ -1,4 +1,4 @@
-// Demo data seeder for NazarLocal
+// Demo data seeder for LocalVision
 // Seeds realistic sample data for demonstration
 require('dotenv').config();
 const { PrismaClient } = require('@prisma/client');
