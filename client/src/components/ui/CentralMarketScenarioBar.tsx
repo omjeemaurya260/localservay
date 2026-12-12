@@ -52,7 +52,7 @@ export default function CentralMarketScenarioBar() {
             <span className="text-xs font-semibold text-slate-500">Central Market Incident Walkthrough</span>
           </div>
           <h3 className="mt-1 text-base font-bold text-[#173b35]">
-            How NazarLocal tracks a developing situation over time
+            How LocalVision tracks a developing situation over time
           </h3>
         </div>
 
