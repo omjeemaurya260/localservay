@@ -31,6 +31,8 @@ jobs:
 
       - name: Build frontend
         run: npm run build --workspace nazarlocal-client
+        env:
+          VITE_DEMO_MODE: 'true'
 
       - name: Support client-side routes
         run: cp client/dist/index.html client/dist/404.html
