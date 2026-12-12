@@ -1,6 +1,6 @@
 /**
  * confidenceScore.js
- * Deterministic confidence scoring engine for NazarLocal reports.
+ * Deterministic confidence scoring engine for LocalVision reports.
  *
  * Score bands:
  *   0-30   → Low confidence
