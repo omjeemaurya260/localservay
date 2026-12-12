@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: localservay
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run db:generate --workspace nazarlocal-server && npm run build --workspace nazarlocal-client
+    startCommand: npm run db:migrate --workspace nazarlocal-server && npm run start --workspace nazarlocal-server
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DEMO_MODE
+        value: "false"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: localservay-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+
+databases:
+  - name: localservay-db
+    plan: free
+    databaseName: localservay
+    user: localservay
