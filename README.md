@@ -65,6 +65,19 @@ To run with a persistent PostgreSQL database:
 
 ---
 
+## Free Web Deployment (Render)
+
+The root `render.yaml` configures one Node web service that serves the built frontend, API, and WebSocket endpoint, plus a free PostgreSQL database.
+
+1. In the Render dashboard, choose **New > Blueprint** and connect this repository.
+2. Select the `master` branch and approve the two free resources.
+3. Render builds the client and Prisma Client, applies database migrations on startup, and generates a `JWT_SECRET`.
+4. Open the deployed service URL. The `/api/health` endpoint should return a healthy status.
+
+Free Render services sleep after 15 minutes without traffic, and free PostgreSQL databases expire after 30 days. This is suitable for trying the app, not for durable production data; back up or upgrade the database before its expiration.
+
+---
+
 ## Platform Pillars & Architecture
 
 ### 1. Report Evidence & Community Verification
