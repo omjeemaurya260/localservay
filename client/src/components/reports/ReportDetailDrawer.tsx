@@ -44,7 +44,7 @@ export default function ReportDetailDrawer({ report, onClose }: ReportDetailDraw
   const userVote = report.userConfirmation;
 
   const handleShare = async () => {
-    const text = `${report.title} · ${confidence.score}% community confidence on NazarLocal`;
+    const text = `${report.title} · ${confidence.score}% community confidence on LocalVision`;
     try {
       if (navigator.clipboard) {
         await navigator.clipboard.writeText(text);
@@ -331,7 +331,7 @@ export default function ReportDetailDrawer({ report, onClose }: ReportDetailDraw
 
       {/* Disclaimer */}
       <p className="text-[10px] leading-relaxed text-slate-400 pt-1">
-        NazarLocal signals reflect real-time community contributions and available data. For life-threatening emergencies,
+        LocalVision signals reflect real-time community contributions and available data. For life-threatening emergencies,
         always call 112 or local emergency services.
       </p>
 
