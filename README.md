@@ -1,10 +1,10 @@
-# NazarLocal
+# LocalVision
 
-NazarLocal is a map-first, hyperlocal situation-awareness platform. It combines community reports, evidence, freshness, confirmations, disputes, official source advisories, incident clustering, and a transparent confidence score so people can understand what may be happening nearby before they travel.
+LocalVision is a map-first, hyperlocal situation-awareness platform. It combines community reports, evidence, freshness, confirmations, disputes, official source advisories, incident clustering, and a transparent confidence score so people can understand what may be happening nearby before they travel.
 
 ## Quick Start (Demo Mode)
 
-NazarLocal runs out-of-the-box in **Demo Mode** without requiring a local PostgreSQL database or external API keys.
+LocalVision runs out-of-the-box in **Demo Mode** without requiring a local PostgreSQL database or external API keys.
 
 ```bash
 npm install
@@ -118,4 +118,4 @@ Interactive timeline player steps through the realistic developing situation:
 
 ## Safety & Trust Statement
 
-> **Important**: NazarLocal helps people understand local situations. It does not replace emergency services, official authorities, navigation systems, or professional advice.
+> **Important**: LocalVision helps people understand local situations. It does not replace emergency services, official authorities, navigation systems, or professional advice.
