@@ -1,6 +1,6 @@
 /**
  * rateLimiter.js
- * Rate-limiting middleware instances for NazarLocal.
+ * Rate-limiting middleware instances for LocalVision.
  * Uses express-rate-limit to throttle requests per IP.
  */
 
