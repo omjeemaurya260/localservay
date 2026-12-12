@@ -1,6 +1,6 @@
 /**
  * aiService.js
- * AI Situation Intelligence Engine for NazarLocal.
+ * AI Situation Intelligence Engine for LocalVision.
  * Deterministic (no LLM) — uses pure logic, geospatial math, and heuristics.
  */
 
