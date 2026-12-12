@@ -1,7 +1,7 @@
 {
   "name": "nazarlocal-server",
   "version": "1.0.0",
-  "description": "NazarLocal Backend API",
+  "description": "LocalVision Backend API",
   "main": "src/app.js",
   "scripts": {
     "dev": "nodemon src/app.js",
