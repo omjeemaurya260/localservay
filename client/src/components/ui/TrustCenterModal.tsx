@@ -18,7 +18,7 @@ export default function TrustCenterModal({ isOpen, onClose }: TrustCenterModalPr
             </div>
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-[#d97745]">Integrity & Transparency</p>
-              <h2 className="text-2xl font-bold text-[#173b35]">NazarLocal Trust Center</h2>
+              <h2 className="text-2xl font-bold text-[#173b35]">LocalVision Trust Center</h2>
             </div>
           </div>
           <button
@@ -35,7 +35,7 @@ export default function TrustCenterModal({ isOpen, onClose }: TrustCenterModalPr
           <div className="flex gap-3">
             <AlertTriangle className="shrink-0 text-amber-700" size={20} />
             <p className="text-sm font-semibold leading-relaxed text-amber-900">
-              NazarLocal helps people understand local situations. It does not replace emergency services, official
+              LocalVision helps people understand local situations. It does not replace emergency services, official
               authorities, navigation systems, or professional advice.
             </p>
           </div>
