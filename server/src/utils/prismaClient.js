@@ -1,6 +1,6 @@
 /**
  * prismaClient.js
- * Singleton Prisma Client instance for NazarLocal.
+ * Singleton Prisma Client instance for LocalVision.
  * Importing this module anywhere always returns the same client instance,
  * preventing multiple connection pools from being created (especially important
  * in hot-reload / watch mode during development).
